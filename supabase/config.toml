@@ -1,0 +1,9 @@
+project_id = "simulasi-cat-cpns-2027"
+
+[db]
+major_version = 17
+
+# Token yang diterima adalah ID token Firebase (bukan JWT Supabase),
+# jadi verifikasi dilakukan sendiri di supabase/functions/api/auth.ts.
+[functions.api]
+verify_jwt = false

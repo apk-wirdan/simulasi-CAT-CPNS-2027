@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulasi CAT CPNS 2027 — latihan SKD (TWK, TIU, TKP) dengan penilaian otomatis.">
+  <title>Simulasi CAT CPNS 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- SIMBOL LOGO MODERN CAT 2027 & PANAH KINETIK -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="catGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+      <linearGradient id="catShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="catCyanGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#34d399"/>
+      </linearGradient>
+      <path id="catArcTop" d="M 16,60 A 44,44 0 1,1 104,60"/>
+      <path id="catArcBot" d="M 105,60 A 45,45 0 1,1 15,60"/>
+      <symbol id="logoCatModern" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="57" fill="url(#catGoldRing)" stroke="#78350f" stroke-width="2.2"/>
+        <circle cx="60" cy="60" r="41" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+        <circle cx="60" cy="60" r="37" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+        <text font-size="7.6" font-weight="800" fill="#0f172a" letter-spacing="0.9" font-family="Plus Jakarta Sans,Arial,sans-serif">
+          <textPath href="#catArcTop" startOffset="50%" text-anchor="middle">COMPUTER ASSISTED TEST</textPath>
+        </text>
+        <text font-size="7.1" font-weight="800" fill="#0f172a" letter-spacing="0.7" font-family="Plus Jakarta Sans,Arial,sans-serif">
+          <textPath href="#catArcBot" startOffset="50%" text-anchor="middle">SIMULASI CAT CPNS 2027</textPath>
+        </text>
+        <circle cx="13.5" cy="60" r="2.2" fill="#dc2626"/><circle cx="106.5" cy="60" r="2.2" fill="#dc2626"/>
+        <path d="M40 46 L27 42 L31 50 L25 54 L39 58 Z" fill="url(#catGoldRing)"/>
+        <path d="M80 46 L93 42 L89 50 L95 54 L81 58 Z" fill="url(#catGoldRing)"/>
+        <path d="M60 28 L79 36 V54 C79 66 70 74 60 79 C50 74 41 66 41 54 V36 Z" fill="url(#catShieldGrad)" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="48" y1="45" x2="54" y2="45" stroke="#38bdf8" stroke-width="1.4" opacity="0.85"/>
+        <line x1="66" y1="45" x2="72" y2="45" stroke="#38bdf8" stroke-width="1.4" opacity="0.85"/>
+        <circle cx="47" cy="45" r="1.8" fill="#38bdf8"/><circle cx="73" cy="45" r="1.8" fill="#38bdf8"/>
+        <polygon points="60,34 62,39 67,39 63,42 64.5,47 60,44 55.5,47 57,42 53,39 58,39" fill="#fde047"/>
+        <rect x="49" y="50" width="22" height="15" rx="3" fill="#ffffff"/>
+        <path d="M54 57.5 L58.2 61.5 L66.5 53.5" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="37" y="75" width="46" height="14" rx="7" fill="url(#catCyanGlow)" stroke="#0f172a" stroke-width="1.2"/>
+        <text x="60" y="85" text-anchor="middle" font-size="8.8" font-weight="900" fill="#0f172a" font-family="Plus Jakarta Sans,Arial,sans-serif">CAT 2027</text>
+      </symbol>
+      <symbol id="icoArrR" viewBox="0 0 24 24">
+        <path d="M5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M13 6.5 18.5 12 13 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icoArrL" viewBox="0 0 24 24">
+        <path d="M19 12H6M11 6.5 5.5 12 11 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- WATERMARK BERWARNA-WARNI LOGO & CAT 2027 -->
+  <div class="page-watermark no-print" aria-hidden="true">
+    <svg class="wm-svg" viewBox="0 0 960 520">
+      <defs>
+        <linearGradient id="wmRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2563eb"/><stop offset="25%" stop-color="#7c3aed"/>
+          <stop offset="50%" stop-color="#ec4899"/><stop offset="75%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-17 480 260)">
+        <circle cx="215" cy="255" r="76" fill="none" stroke="url(#wmRainbow)" stroke-width="10"/>
+        <path d="M215 198 L252 214 V248 C252 273 236 290 215 300 C194 290 178 273 178 248 V214 Z" fill="url(#wmRainbow)" opacity="0.88"/>
+        <path d="M200 248 L211 259 L232 237" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="320" y="278" font-size="112" font-weight="800" fill="url(#wmRainbow)" font-family="Plus Jakarta Sans,Arial,sans-serif" letter-spacing="4">CAT 2027</text>
+        <text x="325" y="324" font-size="25" font-weight="700" fill="url(#wmRainbow)" font-family="Plus Jakarta Sans,Arial,sans-serif" letter-spacing="6">SIMULASI CPNS SKD BERBASIS AI</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader-card"><div class="spinner"></div><p id="loadingText">Memproses...</p></div>
+  </div>
+  <div id="toastBox" class="toast-box hidden"></div>
+
+  <!-- HEADER UTAMA: SILUET CPNS SKD BERBASIS AI + PENGATURAN WARNA -->
+  <header id="topAppHeader" class="ai-hero-header no-print">
+    <svg class="ai-silhouette-bg" viewBox="0 0 1400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="aiLineG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+          <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#34d399" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#aiLineG)" stroke-width="1.6" fill="none">
+        <path d="M0 140 L180 65 L340 118 L520 42 L710 102 L900 36 L1120 98 L1400 48"/>
+        <path d="M90 180 L250 96 L460 142 L670 62 L870 132 L1060 56 L1280 128"/>
+      </g>
+      <g fill="#7dd3fc" opacity="0.42">
+        <circle cx="180" cy="65" r="4"/><circle cx="340" cy="118" r="3.5"/><circle cx="520" cy="42" r="4.5"/>
+        <circle cx="710" cy="102" r="3.5"/><circle cx="900" cy="36" r="4.5"/><circle cx="1120" cy="98" r="4"/>
+      </g>
+      <g fill="#ffffff" opacity="0.13" transform="translate(880,14)">
+        <circle cx="95" cy="44" r="22"/><path d="M52 162 C52 104 68 82 95 82 C122 82 138 104 138 162 Z"/>
+        <polygon points="90,88 100,88 98,136 92,136" fill="#0b1e4d" opacity="0.5"/>
+        <rect x="160" y="54" width="112" height="72" rx="8"/><rect x="206" y="126" width="20" height="18"/>
+        <rect x="184" y="144" width="64" height="8" rx="4"/><circle cx="340" cy="48" r="19"/>
+        <path d="M304 162 C304 110 318 88 340 88 C362 88 376 110 376 162 Z"/>
+      </g>
+    </svg>
+    <div class="ai-header-inner">
+      <div class="ai-header-brand" onclick="handleSecretLogoTap()" title="Simulasi CAT CPNS 2027">
+        <svg class="bkn-seal" viewBox="0 0 120 120"><use href="#logoCatModern"/></svg>
+        <div>
+          <div class="ai-badge-row">
+            <span class="ai-chip">✦ CPNS SKD BERBASIS AI</span>
+            <span class="ai-chip gold">STANDAR CAT 2027</span>
+          </div>
+          <div class="ai-hdr-title">SIMULASI CAT CPNS 2027</div>
+          <div class="ai-hdr-sub">Platform Simulasi Seleksi Kompetensi Dasar • Aplikasi Wirdan</div>
+        </div>
+      </div>
+      <div class="header-theme-bar" role="group" aria-label="Pengaturan Tema">
+        <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">☀ Terang</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">☾ Gelap</button>
+        <button type="button" class="theme-btn" data-set-theme="bw" onclick="setTheme('bw')">◐ Hitam-Putih</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- INFO / PEMBERITAHUAN BERJALAN (KIRI KE KANAN, WARNA-WARNI, DIATUR ADMIN) -->
+  <div id="announcementBar" class="ticker-bar no-print">
+    <div class="ticker-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>INFO</span>
+    </div>
+    <div class="ticker-viewport">
+      <div id="announcementText" class="ticker-text">
+        ✦ Selamat Datang di Simulasi CAT CPNS 2027 Berbasis AI! • Tersedia Paket Simulasi Penuh (110 Soal), Latihan Cepat (30 Soal) &amp; Uji Coba Gratis • Pastikan koneksi internet stabil sebelum memulai ujian ✦
+      </div>
+    </div>
+  </div>
+
+  <!-- AREA UTAMA (CENTER VERTIKAL ANTARA HEADER DAN FOOTER) -->
+  <div class="app-main-wrap">
+    <!-- HALAMAN 1: PORTAL LAYANAN MASUK -->
+    <!-- =========================================================
+         HALAMAN 1: PORTAL LAYANAN MASUK + HERO KARAKTER CPNS KANAN
+    ========================================================== -->
+    <section id="viewPortal" class="view-section center-view active">
+      <div class="portal-shell">
+        <div class="portal-hero-grid">
+
+          <!-- KOLOM KIRI: KARTU LAYANAN MASUK -->
+          <div class="portal-card">
+            <div class="portal-top-info">
+              <div class="portal-heading">
+                <span class="portal-eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  PORTAL AKSES PESERTA &amp; PENGAWAS
+                </span>
+                <h2 class="portal-title">
+                  <span class="pt-word">Pilih</span>
+                  <span class="pt-word pt-accent">Layanan Masuk</span>
+                </h2>
+                <span class="portal-title-bar" aria-hidden="true"></span>
+                <p class="portal-sub">Pilih jalur masuk sesuai kebutuhan simulasi Anda.</p>
+              </div>
+              <div id="bankStatusBar" class="bank-pill">Menghubungkan bank soal...</div>
+            </div>
+
+            <div id="resumeBanner" class="resume-modern hidden">
+              <div class="resume-left">
+                <span class="resume-pulse"></span>
+                <div>
+                  <strong>Sesi Ujian Sebelumnya Tersedia</strong>
+                  <div id="resumeDetail" class="resume-sub"></div>
+                </div>
+              </div>
+              <div class="resume-actions">
+                <button type="button" class="btn btn-resume-go" onclick="resumeSavedExam()">Lanjutkan Ujian</button>
+                <button type="button" class="btn btn-resume-del" onclick="clearSavedExam()">Hapus</button>
+              </div>
+            </div>
+
+            <div id="portalMenuGrid" class="bento-menu-grid">
+              <!-- 1. Login Peserta -->
+              <button type="button" id="menuBtnAkun" class="ux-tile tile-akun span-2" onclick="openAuthPage('viewPageAkun')">
+                <span class="ux-ico">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="4" width="19" height="16" rx="4" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8"/>
+                    <circle cx="9" cy="10.2" r="2.4" fill="#ffffff"/>
+                    <path d="M5.5 16.2c.6-1.8 2-2.7 3.5-2.7s2.9.9 3.5 2.7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="17" cy="14" r="3.4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.4"/>
+                    <path d="M15.6 14l1 1 2-2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14.5 8.5h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+                  </svg>
+                </span>
+                <div class="ux-text">
+                  <div class="ux-title-row"><strong>Login Peserta Terdaftar</strong><span class="ux-tag">Utama</span></div>
+                  <small>Masuk cepat menggunakan No. HP/WA &amp; Password akun Anda</small>
+                </div>
+                <span class="ux-arrow" aria-hidden="true">
+                  <svg class="arr-main" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="arr-echo" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- 2. Uji Coba Gratis -->
+              <button type="button" id="menuBtnTrial" class="ux-tile tile-trial" onclick="openAuthPage('viewPageTrial')">
+                <span class="ux-ico">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M14.5 4.5C17.2 3.5 20 3.5 20.5 4c.5.5.5 3.3-.5 6-1.1 2.9-3.5 5.4-6.2 7l-3.8-3.8c1.6-2.7 4.1-5.1 7-6.2Z" fill="#ffffff" fill-opacity="0.26" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="15.2" cy="8.8" r="1.6" fill="#ffffff"/>
+                    <path d="M10 13.2 6.8 13.6 4.5 16l3.2.8" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10.8 14 10.4 17.2 8 19.5l-.8-3.2" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4.5 19.5c.8-1.8 1.5-2.5 3-3" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="ux-text">
+                  <div class="ux-title-row"><strong>Uji Coba Gratis</strong><span class="ux-tag">Gratis</span></div>
+                  <small>Coba simulasi CAT 2027 tanpa biaya</small>
+                </div>
+                <span class="ux-arrow" aria-hidden="true">
+                  <svg class="arr-main" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="arr-echo" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- 3. Token Pengawas -->
+              <button type="button" id="menuBtnToken" class="ux-tile tile-token" onclick="openAuthPage('viewPageToken')">
+                <span class="ux-ico">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="8.2" cy="14.8" r="4.7" fill="#ffffff" fill-opacity="0.26" stroke="#ffffff" stroke-width="1.9"/>
+                    <circle cx="8.2" cy="14.8" r="1.5" fill="#ffffff"/>
+                    <path d="M11.6 11.4 19.2 3.8M16.2 6.8l2.5 2.5M18.6 4.4l2 2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19.5 13.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z" fill="#fef08a"/>
+                  </svg>
+                </span>
+                <div class="ux-text">
+                  <div class="ux-title-row"><strong>Token Pengawas</strong><span class="ux-tag">Sesi</span></div>
+                  <small>Masuk ruangan ujian via kode token</small>
+                </div>
+                <span class="ux-arrow" aria-hidden="true">
+                  <svg class="arr-main" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="arr-echo" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- 4. Daftar Akun Baru -->
+              <button type="button" id="menuBtnDaftar" class="ux-tile tile-daftar" onclick="openAuthPage('viewPageDaftar')">
+                <span class="ux-ico">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="9.5" cy="8.2" r="3.6" fill="#ffffff" fill-opacity="0.28" stroke="#ffffff" stroke-width="1.8"/>
+                    <path d="M3.5 19.2c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="18" cy="11" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.5"/>
+                    <path d="M18 9.3v3.4M16.3 11h3.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="ux-text">
+                  <div class="ux-title-row"><strong>Daftar Akun Baru</strong><span class="ux-tag">GoPay/QRIS</span></div>
+                  <small id="menuDaftarPriceText">SKD Penuh Rp50rb • Cepat Rp30rb</small>
+                </div>
+                <span class="ux-arrow" aria-hidden="true">
+                  <svg class="arr-main" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="arr-echo" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+
+              <!-- 5. Login Admin -->
+              <button type="button" id="menuBtnAdmin" class="ux-tile tile-admin" onclick="openAuthPage('viewPageAdminLogin')">
+                <span class="ux-ico">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.8 19.5 6v5.4c0 4.9-3.2 8.7-7.5 10-4.3-1.3-7.5-5.1-7.5-10V6L12 2.8Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="12" cy="11.2" r="2.2" fill="#2dd4bf" stroke="#ffffff" stroke-width="1.4"/>
+                    <path d="M12 6.8v1.6M12 14v1.8M7.8 11.2h1.6M14.6 11.2h1.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <div class="ux-text">
+                  <div class="ux-title-row"><strong>Login Admin</strong><span class="ux-tag">Pengawas</span></div>
+                  <small>Live nilai, peringkat, rincian &amp; akses</small>
+                </div>
+                <span class="ux-arrow" aria-hidden="true">
+                  <svg class="arr-main" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="arr-echo" viewBox="0 0 24 24" fill="none"><path d="M5 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13 6.5 18.5 12 13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div id="portalEmptyNotice" class="info-strip hidden" style="text-align:center;margin-top:12px;">
+              Semua layanan masuk peserta sedang dinonaktifkan sementara oleh Admin.
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: KARAKTER CPNS KORPRI + TEKS IKLAN MENGKILAP -->
+          <aside class="cpns-hero-showcase" aria-label="Ajakan Mengabdi ASN Republik Indonesia">
+            <div class="cpns-promo-copy">
+              <div class="cpns-promo-pill">
+                <span class="pill-spark">✦</span>
+                <span>PANGGILAN PENGABDIAN NEGERI • CASN 2027</span>
+              </div>
+              <h2 class="shiny-headline">
+                AYO MENGABDI MENJADI APARATUR SIPIL NEGARA!
+              </h2>
+              <p class="shiny-subcopy">
+                Saatnya <strong>Putra-Putri Pilihan Bangsa</strong> Melangkah, Berbakti, dan Membangun Negeri <strong>Republik Indonesia</strong> yang Kita Cintai.
+              </p>
+            </div>
+
+            <div class="cpns-character-stage">
+              <div class="cpns-stage-glow"></div>
+              <img
+                id="cpnsHeroImg"
+                class="cpns-character-img"
+                src="/img/karakter-cpns.png"
+                alt="Karakter CPNS Putra dan Putri Berseragam KORPRI Menyambut Peserta CAT SKD"
+                loading="eager"
+                onerror="this.style.display='none';document.getElementById('cpnsImgFallback').classList.remove('hidden');"
+              >
+              <div id="cpnsImgFallback" class="cpns-img-fallback hidden">
+                <strong>Gambar Karakter CPNS gagal dimuat</strong>
+              </div>
+              <div class="cpns-floating-tag">
+                <span class="id-flag" aria-hidden="true"></span>
+                <span><strong>ASN BerAKHLAK</strong> • Bangga Melayani Bangsa</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2A: LOGIN AKUN PESERTA -->
+    <section id="viewPageAkun" class="view-section center-view">
+      <div class="portal-shell">
+        <div class="auth-card-sm">
+          <div class="subpage-nav">
+            <button type="button" class="btn-back-modern" onclick="backToPortal()">
+              <span class="back-ico"><svg viewBox="0 0 24 24"><use href="#icoArrL"/></svg></span><span>Kembali ke Layanan Masuk</span>
+            </button>
+            <span class="step-pill blue">Akun Peserta</span>
+          </div>
+          <h2 class="page-title">Login Peserta Terdaftar</h2>
+          <p class="muted" style="margin-bottom:16px;">Masuk menggunakan Nomor HP/WhatsApp dan Password akun yang telah diverifikasi.</p>
+          <div class="field"><label for="loginPhone">No. HP / WhatsApp</label><input type="tel" id="loginPhone" placeholder="Contoh: 081234567890" autocomplete="tel"></div>
+          <div class="field"><label for="loginPass">Password Akun</label><input type="password" id="loginPass" placeholder="Masukkan password Anda" autocomplete="current-password"></div>
+          <div id="errPageAkun" class="error-box hidden"></div>
+          <button type="button" id="btnSubmitAkun" class="btn btn-grad-blue btn-block btn-lg btn-cta" onclick="submitLoginAkun()">
+            <span>Lanjutkan &amp; Mulai Ujian CAT</span>
+            <span class="cta-arrow"><svg viewBox="0 0 24 24"><use href="#icoArrR"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2B: UJI COBA GRATIS -->
+    <section id="viewPageTrial" class="view-section center-view">
+      <div class="portal-shell">
+        <div class="auth-card-sm">
+          <div class="subpage-nav">
+            <button type="button" class="btn-back-modern" onclick="backToPortal()">
+              <span class="back-ico"><svg viewBox="0 0 24 24"><use href="#icoArrL"/></svg></span><span>Kembali ke Layanan Masuk</span>
+            </button>
+            <span class="step-pill green">Gratis</span>
+          </div>
+          <h2 class="page-title">Uji Coba Gratis CAT SKD</h2>
+          <p class="muted" style="margin-bottom:14px;">Klik salah satu kartu akun gratis untuk mengisi otomatis, lalu mulai simulasi.</p>
+          <div id="trialPublicCards" class="trial-quick-list"></div>
+          <div class="field"><label for="trialNamaInput">Nama Anda <span class="muted">(opsional)</span></label><input type="text" id="trialNamaInput" placeholder="Contoh: ANDI PRATAMA"></div>
+          <div class="field-row">
+            <div class="field"><label for="trialUserInput">Username Uji Coba</label><input type="text" id="trialUserInput" placeholder="demo1" autocomplete="off"></div>
+            <div class="field"><label for="trialPassInput">Password Uji Coba</label><input type="password" id="trialPassInput" placeholder="123456" autocomplete="off"></div>
+          </div>
+          <div id="errPageTrial" class="error-box hidden"></div>
+          <button type="button" id="btnSubmitTrial" class="btn btn-grad-green btn-block btn-lg btn-cta" onclick="submitLoginTrial()">
+            <span>Lanjutkan ke Uji Coba Gratis</span>
+            <span class="cta-arrow"><svg viewBox="0 0 24 24"><use href="#icoArrR"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2C: TOKEN PENGAWAS -->
+    <section id="viewPageToken" class="view-section center-view">
+      <div class="portal-shell">
+        <div class="auth-card-sm">
+          <div class="subpage-nav">
+            <button type="button" class="btn-back-modern" onclick="backToPortal()">
+              <span class="back-ico"><svg viewBox="0 0 24 24"><use href="#icoArrL"/></svg></span><span>Kembali ke Layanan Masuk</span>
+            </button>
+            <span class="step-pill amber">Token Sesi</span>
+          </div>
+          <h2 class="page-title">Masuk via Token Pengawas</h2>
+          <p class="muted" style="margin-bottom:14px;">Masukkan identitas peserta beserta token sesi yang dibagikan pengawas.</p>
+          <div class="field"><label for="inputNama">Nama Lengkap Peserta</label><input type="text" id="inputNama" placeholder="Contoh: RAHMAT HIDAYAT, S.KOM"></div>
+          <div class="field-row">
+            <div class="field"><label for="inputNomor">No. Peserta <span class="muted">(opsional)</span></label><input type="text" id="inputNomor" placeholder="Otomatis"></div>
+            <div class="field"><label for="selectMode">Mode Simulasi</label><select id="selectMode" onchange="updatePgPreview()"></select></div>
+          </div>
+          <div class="field"><label for="selectFormasi">Kategori Formasi</label><select id="selectFormasi" onchange="updatePgPreview()"></select></div>
+          <div id="tokenInputGroup" class="token-box">
+            <div class="field-head"><label for="inputToken">Kode Token Pengawas</label><span class="pill-warn">Wajib</span></div>
+            <input type="text" id="inputToken" class="token-input" placeholder="Contoh: CAT-8K4M2P" autocomplete="off">
+          </div>
+          <div id="pgPreviewBox" class="info-strip"></div>
+          <div id="errPageToken" class="error-box hidden"></div>
+          <button type="button" id="btnSubmitToken" class="btn btn-grad-amber btn-block btn-lg btn-cta" onclick="submitLoginToken()">
+            <span>Lanjutkan &amp; Mulai Simulasi CAT</span>
+            <span class="cta-arrow"><svg viewBox="0 0 24 24"><use href="#icoArrR"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2D: DAFTAR AKUN (GOPAY / QRIS) -->
+    <section id="viewPageDaftar" class="view-section center-view">
+      <div class="portal-shell">
+        <div class="auth-card-sm wide">
+          <div class="subpage-nav">
+            <button type="button" class="btn-back-modern" onclick="backToPortal()">
+              <span class="back-ico"><svg viewBox="0 0 24 24"><use href="#icoArrL"/></svg></span><span>Kembali ke Layanan Masuk</span>
+            </button>
+            <span class="step-pill violet">Registrasi Baru</span>
+          </div>
+          <h2 class="page-title">Registrasi Akun Peserta</h2>
+
+          <div id="regFormWrap">
+            <div class="field">
+              <label>1. Pilih Paket Simulasi</label>
+              <div class="pkg-grid">
+                <div id="pkgCardStandar" class="pkg-card active" onclick="selectRegPackage('STANDAR')">
+                  <div class="pkg-title">Simulasi Tes SKD</div><div id="pkgPriceStandar" class="pkg-price">Rp50.000</div><div class="pkg-desc">110 Soal • 100 Menit</div>
+                </div>
+                <div id="pkgCardCepat" class="pkg-card" onclick="selectRegPackage('CEPAT')">
+                  <div class="pkg-title">Latihan Cepat</div><div id="pkgPriceCepat" class="pkg-price">Rp30.000</div><div class="pkg-desc">30 Soal • 30 Menit</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-box">
+              <div class="pay-head"><strong>2. Pembayaran (<span id="regNominalLabel">Rp50.000</span>)</strong><span class="badge badge-blue">GoPay / QRIS</span></div>
+              <div class="gopay-row">
+                <div><div class="muted">Transfer Saldo GoPay ke:</div><div class="gopay-num">082281661514</div><div class="gopay-name">a.n. <strong>Wira</strong></div></div>
+                <button type="button" class="btn btn-bkn btn-sm" onclick="copyGopayNumber()">Salin Nomor</button>
+              </div>
+              <div class="qris-card">
+                <div class="qris-banner">gopay merchant</div>
+                <div class="qris-inner">
+                  <div class="qris-title">QRIS — APLIKASI WIRDAN</div>
+                  <div class="qris-nmid">NMID: ID1026645650015 • A01</div>
+                  <img id="qrisImgEl" class="qris-img" alt="QRIS GoPay Aplikasi Wirdan" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEEAQAAAADmc3enAAAC7ElEQVR42u2aQQ7jRgwEaxZ7r/mB//8s/6D1gs6B2iCHILnxkKxgCIIwgOlhs9nN8Sn/fD0/+Lfr94r/9Ipzzn0OcB7uOZd77733cM65W3HQ2optgrXVUpLa2uzE8RM40svJ7bkPp88DeMpxLS8/3+qEfKAnAOTJk1V8vHF8wiVcLx4f5LuL0xcfLVWJJSRaV/FxygH/nkrBPGv78V6kodYkpWRe7+3HBcLN/QIXwFx4yv261V9OebjxfvnkBHzwBB+AD4t5sdjBKxEJoSTBNZwyyBg4mCZViqaYLsZB5hOKiRSRqKv7QWkFYhKSube1m3HEiNAApJbSBLq6H8amKYUMoXbudBcfSFohgQJaUlnFaTWEgUiaJM0IEDbjSEKJNAVLUmIzGdvst6mNDRPBXwTZJj7Q+e1Mh3NwOnJxEx8JgjT5VSkhCXv8MSuuSfFyLzfwzEvvph5rBgrhZQ4pdUpmEx9qHKSklFIL3czLyx9/tvw2jU1Im1X+EKBSLIAVSuZ5cT/qaKEy8EheJlvk9R/wXC6PORS4wuWDcuEu+uwPBHmAQPiC4fsQ3azbcZJoiGCSVgK7eiwDimoR6/B6213+MKM3rCUR1WGQXf5o+4vQSNOmNOk87+WFOmaFhujrYGSXx6jNAKV/KoAWl/tLM0J53BQ6KuDVIZv1QlEZ2V7G1bXtsk6uWtSaSpWMUN31UW2F0ad9HZ4tzW7djqFOxsBZxXdUtesb+uLSzBw1Qx1ZxanODGiSM+pwvPey3zd55w+OINKJYxenTEKSlqbi62HYzUtoWobV825Ek7CNj7zhIDPM5Z3NuJyXUV6pocxAmXdmttr3Ic73j3YPIrCvPxqDxMpwR4bus3oelecD+fZy4eG5H+ASFvW6Lfg8HzgQuPDNlfBs6nXxdbcE0Dg9ht35xzS1jH3IHD3MmcOu/nCUR9sEyLA63a4XW0NGf9h38tCu+tvBhZjh9zGTyjtsXzwH+ufr9/8M/tcr/gCk9JfuZrJBbQAAAABJRU5ErkJggg==">
+                  <div class="qris-foot">Dicetak oleh: 93600914 • GoPay, BCA, Mandiri, BNI, BRI &amp; lainnya</div>
+                  <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="downloadQrisImage()">Unduh QRIS</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field"><label for="regNama">3. Nama Lengkap Peserta</label><input type="text" id="regNama" placeholder="Nama sesuai identitas"></div>
+            <div class="field-row">
+              <div class="field"><label for="regPhone">No. HP / WhatsApp</label><input type="tel" id="regPhone" placeholder="08xxxxxxxxxx"></div>
+              <div class="field"><label for="regPass">Buat Password</label><input type="password" id="regPass" placeholder="Min. 6 karakter" autocomplete="new-password"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="regFormasi">Formasi</label><select id="regFormasi"></select></div>
+              <div class="field"><label for="regMetode">Metode Bayar</label><select id="regMetode"><option value="QRIS GoPay (Aplikasi Wirdan)">QRIS GoPay (Aplikasi Wirdan)</option><option value="Transfer GoPay (082281661514 a.n. Wira)">Transfer GoPay (082281661514)</option></select></div>
+            </div>
+            <div class="field"><label for="regPengirim">Nama Pengirim / No. Referensi</label><input type="text" id="regPengirim" placeholder="Contoh: Budi / Ref 992817"></div>
+            <div class="field"><label for="regBuktiFile">Upload Screenshot Bukti Bayar</label><input type="file" id="regBuktiFile" accept="image/*" onchange="handleProofFileSelect(event)"><div id="regBuktiPreview" class="muted" style="margin-top:4px;"></div></div>
+            <div id="errPageDaftar" class="error-box hidden"></div>
+            <button type="button" id="btnRegister" class="btn btn-grad-violet btn-block btn-lg btn-cta" onclick="submitRegistration()">
+              <span>Daftar &amp; Kirim Bukti Pembayaran</span>
+              <span class="cta-arrow"><svg viewBox="0 0 24 24"><use href="#icoArrR"/></svg></span>
+            </button>
+          </div>
+
+          <div id="regSuccessWrap" class="hidden" style="text-align:center;padding:12px 4px;">
+            <div class="badge badge-green" style="font-size:13px;padding:6px 14px;margin-bottom:10px;">✔ Pendaftaran Berhasil</div>
+            <h3 style="margin-bottom:6px;">Menunggu Verifikasi Admin</h3>
+            <p id="regSuccessDetail" class="muted" style="margin-bottom:16px;"></p>
+            <a id="regWaLink" href="#" target="_blank" rel="noopener" class="btn btn-grad-green btn-block" style="display:block;text-decoration:none;margin-bottom:8px;">Konfirmasi via WhatsApp (082281661514)</a>
+            <button type="button" class="btn btn-ghost btn-block" onclick="resetRegistrationForm()">← Kembali ke Layanan Masuk</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2E: LOGIN ADMIN -->
+    <section id="viewPageAdminLogin" class="view-section center-view">
+      <div class="portal-shell">
+        <div class="auth-card-sm">
+          <div class="subpage-nav">
+            <button type="button" class="btn-back-modern" onclick="backToPortal()">
+              <span class="back-ico"><svg viewBox="0 0 24 24"><use href="#icoArrL"/></svg></span><span>Kembali ke Layanan Masuk</span>
+            </button>
+            <span class="step-pill dark">Pengawas</span>
+          </div>
+          <h2 class="page-title">Login Admin &amp; Pengawas</h2>
+          <p class="muted" style="margin-bottom:16px;">Kelola pemberitahuan berjalan, hak akses login, pantau nilai realtime, lihat rincian pembahasan, dan akun uji coba.</p>
+          <div class="field"><label for="adminUserInput">Email Admin</label><input type="email" id="adminUserInput" placeholder="nama@email.com" autocomplete="username"></div>
+          <div class="field">
+            <label for="adminPinInput">Password Admin</label>
+            <input type="password" id="adminPinInput" placeholder="Masukkan password" autocomplete="current-password">
+          </div>
+          <div id="errPageAdmin" class="error-box hidden"></div>
+          <button type="button" id="btnAdminLogin" class="btn btn-dark btn-block btn-lg btn-cta" onclick="submitAdminLogin()">
+            <span>Masuk ke Panel Admin</span>
+            <span class="cta-arrow"><svg viewBox="0 0 24 24"><use href="#icoArrR"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: LAYAR UJIAN CAT (PERSIS CAT BKN) -->
+    <section id="viewExam" class="view-section">
+      <header class="bkn-header">
+        <div class="bkn-brand">
+          <svg class="bkn-seal sm" viewBox="0 0 120 120"><use href="#logoCatModern"/></svg>
+          <div>
+            <div class="bkn-brand-title">COMPUTER ASSISTED TEST</div>
+            <div class="bkn-brand-sub">SIMULASI CAT CPNS 2027 • BERBASIS AI</div>
+            <div class="header-theme-bar compact" style="margin-top:5px;">
+              <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">☀ Terang</button>
+              <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">☾ Gelap</button>
+              <button type="button" class="theme-btn" data-set-theme="bw" onclick="setTheme('bw')">◐ B/W</button>
+            </div>
+          </div>
+        </div>
+        <div class="bkn-meta-col">
+          <div class="bkn-meta-row"><span>Nomor Peserta</span><strong>: <span id="hdrNomor">-</span></strong></div>
+          <div class="bkn-meta-row"><span>Nama Peserta Ujian</span><strong>: <span id="hdrNama">-</span></strong></div>
+          <div class="bkn-meta-row"><span>Batas Waktu</span><strong>: <span id="hdrDurasi">100 Menit</span></strong></div>
+        </div>
+        <div class="bkn-stats-col">
+          <div class="bkn-meta-row"><span>Jumlah Soal</span><strong>: <span id="statTotal">110</span></strong></div>
+          <div class="bkn-meta-row"><span>Soal Dijawab</span><strong>: <span id="statDijawab" class="text-green">0</span></strong></div>
+          <div class="bkn-meta-row"><span>Belum Dijawab</span><strong>: <span id="statBelum" class="text-red">110</span></strong></div>
+        </div>
+        <div class="bkn-right-col">
+          <div class="bkn-photo" title="Identitas Peserta">
+            <svg viewBox="0 0 60 72" width="100%" height="100%">
+              <rect width="60" height="72" fill="#dc2626"/><circle cx="30" cy="25" r="11" fill="#f5d0b5"/>
+              <path d="M19 23 C19 14 41 14 41 23 C38 18 22 18 19 23 Z" fill="#1e293b"/>
+              <path d="M10 72 C10 52 20 46 30 46 C40 46 50 52 50 72 Z" fill="#ffffff"/>
+              <polygon points="27,48 33,48 32,72 28,72" fill="#111827"/>
+            </svg>
+            <span id="hdrInitials" class="bkn-photo-init">PS</span>
+          </div>
+          <div class="bkn-timer-col">
+            <div id="timerBoxWrap" class="bkn-timer-box">01:40:00</div>
+            <button type="button" class="bkn-finish-btn" onclick="openConfirmModal()">Selesai Ujian</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="examLayoutRoot" class="bkn-workspace">
+        <div class="bkn-left">
+          <div class="bkn-subtest-bar">
+            <span id="qSubtestTitle">TES WAWASAN KEBANGSAAN (TWK)</span>
+            <div class="row-gap" style="gap:4px;">
+              <button type="button" class="btn btn-ghost btn-xs" onclick="adjustFont(-1)">A-</button>
+              <button type="button" class="btn btn-ghost btn-xs" onclick="adjustFont(1)">A+</button>
+              <button type="button" id="btnLayoutToggle" class="btn btn-ghost btn-xs" onclick="toggleExamLayout()">Grid Bawah</button>
+            </div>
+          </div>
+          <div class="bkn-soal-title-row">
+            <strong id="qNumberLabel">Soal No. 1 dari 110</strong>
+            <div class="row-gap">
+              <span id="qFormasiPill" class="tag-soft">Formasi Umum</span>
+              <span id="qSkippedTag" class="badge badge-yellow hidden">Dilewati</span>
+            </div>
+          </div>
+          <div class="bkn-question-card">
+            <div class="bkn-question-body">
+              <div class="q-stem-row">
+                <span id="qPrefixNum" class="q-num">1.</span>
+                <div class="q-body"><div id="qStemText" class="q-text"></div><div id="qSvgContainer" class="svg-wrap hidden"></div></div>
+              </div>
+              <div id="optionsContainer" class="opt-list"></div>
+            </div>
+            <div class="bkn-card-footer">
+              <div class="row-gap" style="flex-wrap:wrap;">
+                <button type="button" class="btn btn-bkn" onclick="saveAndNext()">[ Simpan dan Lanjutkan ]</button>
+                <button type="button" class="btn btn-bkn-alt" onclick="skipQuestion()">[ Lewatkan soal ini ]</button>
+              </div>
+              <div class="row-gap" style="gap:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="prevQuestion()">← Sebelumnya</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="clearCurrentAnswer()">Hapus Pilihan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="bkn-right">
+          <div class="bkn-nav-filter">
+            <button type="button" class="nav-tab active" data-filter="ALL" onclick="setNavFilter('ALL')">Semua</button>
+            <button type="button" class="nav-tab" data-filter="TWK" onclick="setNavFilter('TWK')">TWK</button>
+            <button type="button" class="nav-tab" data-filter="TIU" onclick="setNavFilter('TIU')">TIU</button>
+            <button type="button" class="nav-tab" data-filter="TKP" onclick="setNavFilter('TKP')">TKP</button>
+          </div>
+          <div id="navGrid" class="bkn-nav-grid"></div>
+          <div class="bkn-legend">
+            <span><i class="dot green"></i>Sudah Dijawab</span>
+            <span><i class="dot yellow"></i>Sedang Dikerjakan</span>
+            <span><i class="dot red"></i>Belum Dijawab</span>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- HALAMAN 4: SLIP NILAI PESERTA (HANYA NILAI, PG & STATUS) -->
+    <section id="viewResult" class="view-section">
+      <div class="container-sm">
+        <div id="resultBanner" class="result-hero">
+          <div>
+            <div class="hero-kicker">HASIL NILAI UJIAN CAT CPNS 2027</div>
+            <h2 id="resStatusText">-</h2>
+            <p id="resParticipantInfo"></p>
+          </div>
+          <div class="row-gap no-print">
+            <button type="button" class="btn btn-white" onclick="window.print()">Cetak Slip</button>
+            <button type="button" class="btn btn-dark" onclick="backToPortal()">← Layanan Masuk</button>
+          </div>
+        </div>
+        <div id="scoreCardsGrid" class="kpi-grid"></div>
+        <div class="card section-card">
+          <h3>Rangkuman Nilai SKD &amp; Ambang Batas (Passing Grade)</h3>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead><tr><th>Subtes SKD</th><th>Jumlah Soal</th><th>Nilai Diperoleh</th><th>Passing Grade</th><th>Skor Maks</th><th>Keterangan</th></tr></thead>
+              <tbody id="slipSummaryBody"></tbody>
+            </table>
+          </div>
+          <div class="slip-privacy-note">
+            🔒 <strong>Keterangan:</strong> Rincian jawaban per nomor, kunci jawaban, analisis sub-materi, dan pembahasan hanya dapat diakses oleh <strong>Admin / Pengawas</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: PANEL ADMIN -->
+    <section id="viewAdmin" class="view-section">
+      <header class="admin-topbar">
+        <div class="row-gap">
+          <svg class="bkn-seal xs" viewBox="0 0 120 120"><use href="#logoCatModern"/></svg>
+          <div>
+            <div class="top-name" style="color:#fff;">Panel Admin CAT CPNS 2027</div>
+            <div class="top-sub" style="color:#cbd5e1;">Update: <strong id="adminLastSync">-</strong> • <span id="adminCountdownLabel">Auto 10 dtk</span></div>
+          </div>
+        </div>
+        <div class="row-gap" style="flex-wrap:wrap;">
+          <div class="header-theme-bar compact">
+            <button type="button" class="theme-btn" data-set-theme="light" onclick="setTheme('light')">☀ Terang</button>
+            <button type="button" class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">☾ Gelap</button>
+            <button type="button" class="theme-btn" data-set-theme="bw" onclick="setTheme('bw')">◐ B/W</button>
+          </div>
+          <select id="adminRefreshInterval" class="select-dark" onchange="restartAdminAutoPoll()">
+            <option value="5">5 detik</option><option value="10" selected>10 detik</option>
+            <option value="15">15 detik</option><option value="0">Manual</option>
+          </select>
+          <button type="button" class="btn btn-white btn-sm" onclick="fetchAdminData(true)">Refresh</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="exitAdminPanel()">Keluar</button>
+        </div>
+      </header>
+
+      <div class="container-lg">
+        <div class="admin-tab-bar">
+          <button type="button" class="admin-tab active" data-tab="live" onclick="switchAdminTab('live')"><span class="pulse-dot"></span> Live Nilai</button>
+          <button type="button" class="admin-tab" data-tab="leaderboard" onclick="switchAdminTab('leaderboard')">Peringkat &amp; Rincian</button>
+          <button type="button" class="admin-tab" data-tab="regs" onclick="switchAdminTab('regs')">Pendaftar <span id="pendingBadge" class="count-badge hidden">0</span></button>
+          <button type="button" class="admin-tab" data-tab="trials" onclick="switchAdminTab('trials')">Akun Uji Coba</button>
+          <button type="button" class="admin-tab" data-tab="logs" onclick="switchAdminTab('logs')">Log Aktivitas</button>
+          <button type="button" class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')">Pengaturan &amp; Token</button>
+        </div>
+
+        <div id="adminTabLive" class="admin-pane active">
+          <div id="liveKpiGrid" class="kpi-grid"></div>
+          <div class="card section-card">
+            <div class="toolbar">
+              <div class="row-gap" style="flex:1;flex-wrap:wrap;">
+                <input type="text" id="liveSearchInput" class="search-input" placeholder="Cari nama, nomor, atau akses..." oninput="renderAdminLiveTable()">
+                <select id="liveStatusFilter" class="select-sm" onchange="renderAdminLiveTable()"><option value="ALL">Semua Status</option><option value="UJIAN">Sedang Ujian</option><option value="SELESAI">Selesai</option></select>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="clearAdminFinishedLive()">Bersihkan Selesai</button>
+            </div>
+            <div class="table-wrap"><table class="clean-table"><thead><tr><th>Status</th><th>Peserta</th><th>Akses</th><th>Progres</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Sisa</th><th>PG Live</th></tr></thead><tbody id="adminLiveBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="adminTabLeaderboard" class="admin-pane">
+          <div id="podiumGrid" class="podium-grid"></div>
+          <div class="card section-card">
+            <div class="toolbar">
+              <div class="row-gap" style="flex:1;flex-wrap:wrap;">
+                <input type="text" id="lbSearchInput" class="search-input" placeholder="Cari nama, nomor, atau akses..." oninput="renderAdminLeaderboard()">
+                <select id="lbFormasiFilter" class="select-sm" onchange="renderAdminLeaderboard()"><option value="ALL">Semua Formasi</option></select>
+                <select id="lbStatusFilter" class="select-sm" onchange="renderAdminLeaderboard()"><option value="ALL">Semua Status</option><option value="PASS">Lulus PG</option><option value="FAIL">Tidak Lulus</option></select>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" onclick="exportLeaderboardCsv()">Unduh CSV</button>
+            </div>
+            <div class="table-wrap"><table class="clean-table"><thead><tr><th>Rank</th><th>Peserta</th><th>Formasi &amp; Akses</th><th>Durasi</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Status</th><th>Rincian</th></tr></thead><tbody id="adminLeaderboardBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="adminTabRegs" class="admin-pane">
+          <div class="card section-card">
+            <div class="toolbar">
+              <div class="row-gap" style="flex:1;flex-wrap:wrap;">
+                <input type="text" id="regSearchInput" class="search-input" placeholder="Cari nama, WA, atau ID..." oninput="renderAdminRegs()">
+                <select id="regStatusFilter" class="select-sm" onchange="renderAdminRegs()"><option value="ALL">Semua Status</option><option value="MENUNGGU">Menunggu</option><option value="AKTIF">Aktif</option><option value="DITOLAK">Ditolak</option></select>
+              </div>
+            </div>
+            <div class="table-wrap"><table class="clean-table"><thead><tr><th>Waktu / ID</th><th>Peserta &amp; WA</th><th>Paket &amp; Nominal</th><th>Pembayaran &amp; Bukti</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminRegsBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="adminTabTrials" class="admin-pane">
+          <div class="two-col">
+            <div class="card section-card">
+              <h3 id="trialFormTitle">Tambah Akun Uji Coba Gratis</h3>
+              <input type="hidden" id="editTrialId">
+              <div class="field-row">
+                <div class="field"><label for="admTrialUser">Username</label><input type="text" id="admTrialUser" placeholder="demo3"></div>
+                <div class="field"><label for="admTrialPass">Password</label><input type="text" id="admTrialPass" value="123456"></div>
+              </div>
+              <div class="field"><label for="admTrialNama">Nama Tampilan Default</label><input type="text" id="admTrialNama" placeholder="PESERTA UJI COBA 3"></div>
+              <div class="field-row">
+                <div class="field"><label for="admTrialMode">Paket Soal</label><select id="admTrialMode"><option value="TRIAL">Uji Coba (15 Soal)</option><option value="CEPAT">Latihan Cepat (30 Soal)</option><option value="STANDAR">Simulasi Penuh (110 Soal)</option></select></div>
+                <div class="field"><label for="admTrialFormasi">Formasi</label><select id="admTrialFormasi"><option value="UMUM">Formasi Umum</option><option value="CUMLAUDE">Cumlaude</option><option value="DISABILITAS">Disabilitas</option><option value="PAPUA">Papua &amp; 3T</option></select></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="admTrialDurasi">Durasi Menit (0=Default)</label><input type="number" id="admTrialDurasi" min="0" value="15"></div>
+                <div class="field"><label for="admTrialBatas">Batas Pakai (0=Bebas)</label><input type="number" id="admTrialBatas" min="0" value="0"></div>
+              </div>
+              <div class="toggle-box" style="margin-bottom:14px;">
+                <div><strong>Tampilkan di Kartu Publik</strong><div class="muted">Peserta bisa klik langsung dari halaman Uji Coba Gratis.</div></div>
+                <label class="switch"><input type="checkbox" id="admTrialPublik" checked><span class="slider"></span></label>
+              </div>
+              <div class="row-gap">
+                <button type="button" class="btn btn-bkn" style="flex:1;" onclick="handleSaveTrial()">Simpan Akun</button>
+                <button type="button" id="btnCancelTrialEdit" class="btn btn-ghost hidden" onclick="cancelEditTrial()">Batal</button>
+              </div>
+            </div>
+            <div class="card section-card">
+              <h3>Daftar Akun Uji Coba</h3>
+              <div class="table-wrap"><table class="clean-table"><thead><tr><th>Akun</th><th>Paket</th><th>Pakai</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminTrialsBody"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminTabLogs" class="admin-pane">
+          <div class="card section-card">
+            <div class="toolbar">
+              <div class="row-gap" style="flex:1;flex-wrap:wrap;">
+                <input type="text" id="logSearchInput" class="search-input" placeholder="Cari nama, nomor, atau keterangan..." aria-label="Cari log aktivitas" oninput="renderAdminLogs()">
+                <select id="logJenisFilter" class="select-sm" aria-label="Saring jenis aktivitas" onchange="renderAdminLogs()"><option value="ALL">Semua Aktivitas</option><option value="DAFTAR">Daftar Akun</option><option value="MULAI">Mulai Ujian</option><option value="SELESAI">Selesai Ujian</option><option value="GAGAL">Gagal Masuk / Daftar</option></select>
+              </div>
+              <button type="button" id="btnClearLogs" class="btn btn-danger btn-sm" onclick="clearAdminLogs()">Bersihkan Log</button>
+            </div>
+            <div class="table-wrap"><table class="clean-table"><thead><tr><th>Waktu (WIB)</th><th>Aktivitas</th><th>Peserta</th><th>Akses</th><th>Keterangan</th></tr></thead><tbody id="adminLogsBody"></tbody></table></div>
+            <p class="muted" style="margin-top:10px;">Menampilkan maksimal 500 aktivitas terbaru.</p>
+          </div>
+        </div>
+
+        <div id="adminTabSettings" class="admin-pane">
+          <!-- PENGATURAN INFO / PEMBERITAHUAN BERJALAN -->
+          <div class="card section-card">
+            <h3>Pengaturan Info / Pemberitahuan Berjalan (Bawah Header)</h3>
+            <div class="toggle-box" style="margin-bottom:12px;">
+              <div><strong>Tampilkan Info Pemberitahuan Berjalan</strong><div class="muted">Teks bergerak berwarna-warni dari kiri ke kanan di bawah header utama.</div></div>
+              <label class="switch"><input type="checkbox" id="annEnabledInput"><span class="slider"></span></label>
+            </div>
+            <div class="field">
+              <label for="annTextInput">Isi Teks Pemberitahuan</label>
+              <textarea id="annTextInput" rows="2" placeholder="Tulis pengumuman jadwal sesi, info pembayaran, atau himbauan peserta..."></textarea>
+            </div>
+            <div class="field-row" style="align-items:end;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="annSpeedInput">Kecepatan Gerak (Detik per Putaran: 8 cepat — 45 lambat)</label>
+                <input type="number" id="annSpeedInput" min="8" max="45" value="20">
+              </div>
+              <button type="button" class="btn btn-grad-blue" onclick="handleSaveAnnouncement()">Simpan Info Berjalan</button>
+            </div>
+          </div>
+
+          <!-- PENGATURAN BIAYA PENDAFTARAN PAKET SIMULASI -->
+          <div class="card section-card">
+            <h3>Biaya Pendaftaran Paket Simulasi</h3>
+            <p class="muted" style="margin-bottom:14px;">Harga ini tampil di halaman <strong>Daftar Akun Baru</strong> dan dicatat pada setiap pendaftar baru. Isi <strong>0</strong> untuk menggratiskan paket (bukti bayar tidak diwajibkan).</p>
+            <div class="field-row" style="align-items:end;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="priceStandarInput">Simulasi Tes SKD (110 Soal) — Rp</label>
+                <input type="number" id="priceStandarInput" min="0" step="1000" value="50000" oninput="previewPriceInputs()">
+                <div id="priceStandarPreview" class="muted" style="margin-top:4px;">Rp50.000</div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="priceCepatInput">Latihan Cepat (30 Soal) — Rp</label>
+                <input type="number" id="priceCepatInput" min="0" step="1000" value="30000" oninput="previewPriceInputs()">
+                <div id="priceCepatPreview" class="muted" style="margin-top:4px;">Rp30.000</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-grad-violet" style="margin-top:14px;" onclick="handleSavePricing()">Simpan Biaya Pendaftaran</button>
+          </div>
+
+          <!-- HAK AKSES TAMPILAN HALAMAN LOGIN -->
+          <div class="card section-card">
+            <h3>Hak Akses Tampilan Halaman Login</h3>
+            <p class="muted" style="margin-bottom:14px;">Atur menu mana saja yang ditampilkan dan diizinkan diakses pada Layanan Masuk.</p>
+            <div class="access-grid">
+              <div class="toggle-box"><div><strong>Login Peserta (Akun Terdaftar)</strong><div class="muted">Menu login No. HP &amp; Password.</div></div><label class="switch"><input type="checkbox" id="accShowAkun" onchange="handleSaveLoginAccess()"><span class="slider"></span></label></div>
+              <div class="toggle-box"><div><strong>Uji Coba Gratis</strong><div class="muted">Akses simulasi demo gratis.</div></div><label class="switch"><input type="checkbox" id="accShowTrial" onchange="handleSaveLoginAccess()"><span class="slider"></span></label></div>
+              <div class="toggle-box"><div><strong>Masuk via Token Pengawas</strong><div class="muted">Menu masuk cepat memakai token sesi.</div></div><label class="switch"><input type="checkbox" id="accShowToken" onchange="handleSaveLoginAccess()"><span class="slider"></span></label></div>
+              <div class="toggle-box"><div><strong>Daftar Akun Baru (GoPay / QRIS)</strong><div class="muted">Menu registrasi peserta baru.</div></div><label class="switch"><input type="checkbox" id="accShowDaftar" onchange="handleSaveLoginAccess()"><span class="slider"></span></label></div>
+              <div class="toggle-box"><div><strong>Tombol Login Admin di Halaman Awal</strong><div class="muted">Jika mati, akses Admin via <strong>klik 3× logo CAT</strong> atau <code>?page=admin</code>.</div></div><label class="switch"><input type="checkbox" id="accShowAdmin" onchange="handleSaveLoginAccess()"><span class="slider"></span></label></div>
+              <div class="toggle-box"><div><strong>Wajib Kode Token (Mode Token)</strong><div class="muted">Jika mati, mode Token tanpa verifikasi kode.</div></div><label class="switch"><input type="checkbox" id="toggleRequireToken" onchange="handleToggleRequireToken()"><span class="slider"></span></label></div>
+              <div class="toggle-box">
+                <div>
+                  <strong>Kartu Pintas Login (Uji Coba Gratis)</strong>
+                  <div class="muted">Tampilkan tombol isi otomatis akun demo di halaman Uji Coba Gratis. Jika mati, peserta wajib ketik manual.</div>
+                </div>
+                <label class="switch"><input type="checkbox" id="accShowTrialCards" onchange="handleSaveLoginAccess()"><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card section-card">
+              <h3>Buat Token Pengawas</h3>
+              <div class="field"><label for="newTokenSesi">Nama Sesi</label><input type="text" id="newTokenSesi" placeholder="Sesi 1 Pagi"></div>
+              <div class="field"><label for="newTokenCode">Kode Token <span class="muted">(kosong = acak)</span></label><div class="input-group"><input type="text" id="newTokenCode" placeholder="CAT-8K4M2P"><button type="button" class="btn btn-ghost btn-sm" onclick="fillRandomToken()">Acak</button></div></div>
+              <div class="field-row">
+                <div class="field"><label for="newTokenHours">Berlaku (Jam, 0=Bebas)</label><input type="number" id="newTokenHours" min="0" value="3"></div>
+                <div class="field"><label for="newTokenQuota">Kuota (0=Bebas)</label><input type="number" id="newTokenQuota" min="0" value="0"></div>
+              </div>
+              <button type="button" class="btn btn-bkn btn-block" onclick="handleCreateToken()">Simpan Token</button>
+            </div>
+            <div class="card section-card">
+              <h3>Ubah Password Admin</h3>
+              <p class="muted" style="margin-bottom:12px;">Berlaku untuk akun Admin yang sedang masuk (Firebase Authentication).</p>
+              <div class="field"><label for="newAdminPinInput">Password Baru (min. 6 karakter)</label><input type="password" id="newAdminPinInput" placeholder="Masukkan password baru" autocomplete="new-password"></div>
+              <button type="button" class="btn btn-dark" onclick="handleChangeAdminPassword()">Simpan Password Baru</button>
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <h3>Daftar Token Pengawas</h3>
+            <div class="table-wrap"><table class="clean-table"><thead><tr><th>Token</th><th>Sesi</th><th>Status</th><th>Berlaku</th><th>Terpakai</th><th>Aksi</th></tr></thead><tbody id="adminTokenBody"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER HAK CIPTA & HUBUNGI ADMIN -->
+  <footer class="app-footer no-print">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <strong>© 2027 Simulasi CAT CPNS 2027 Berbasis AI — Aplikasi Wirdan.</strong>
+        <span>Hak Cipta Dilindungi.</span>
+      </div>
+      <div class="footer-contacts">
+        <span class="footer-lbl">Hubungi Admin:</span>
+        <a class="footer-link email" href="mailto:wiradiansyahwira@gmail.com">✉ wiradiansyahwira@gmail.com</a>
+        <a class="footer-link wa" href="https://wa.me/6282281661514" target="_blank" rel="noopener">💬 WhatsApp: 082281661514</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL RINCIAN JAWABAN (KHUSUS ADMIN) -->
+  <div id="adminDetailModal" class="modal-backdrop hidden">
+    <div class="detail-modal-card">
+      <div class="detail-modal-head no-print">
+        <div><strong>Rincian Evaluasi &amp; Pembahasan (Khusus Admin)</strong><div id="admDetSub" class="muted"></div></div>
+        <div class="row-gap">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Cetak</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="closeAdminDetailModal()">Tutup</button>
+        </div>
+      </div>
+      <div class="detail-modal-body">
+        <div id="admDetBanner" class="result-hero" style="margin-bottom:14px;"><div><div class="hero-kicker">AUDIT RINCIAN HASIL CAT CPNS 2027</div><h2 id="admDetStatus">-</h2><p id="admDetInfo"></p></div></div>
+        <div id="admDetKpi" class="kpi-grid"></div>
+        <div class="card section-card"><h3>Analitik per Sub-Materi</h3><div class="table-wrap"><table class="clean-table"><thead><tr><th>Subtes</th><th>Sub-Materi</th><th>Soal</th><th>Skor</th><th>Capaian</th></tr></thead><tbody id="admDetAnalytics"></tbody></table></div></div>
+        <div class="card section-card">
+          <div class="section-head">
+            <h3>Rincian Jawaban &amp; Pembahasan</h3>
+            <div class="chip-row no-print">
+              <button type="button" class="chip active" onclick="renderAdminDetailReview('ALL', this)">Semua</button>
+              <button type="button" class="chip" onclick="renderAdminDetailReview('WRONG', this)">Belum Skor 5</button>
+              <button type="button" class="chip" onclick="renderAdminDetailReview('TWK', this)">TWK</button>
+              <button type="button" class="chip" onclick="renderAdminDetailReview('TIU', this)">TIU</button>
+              <button type="button" class="chip" onclick="renderAdminDetailReview('TKP', this)">TKP</button>
+            </div>
+          </div>
+          <div id="admDetReview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI SELESAI UJIAN -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Konfirmasi Selesai Ujian</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeConfirmModal()">Kembali Mengerjakan</button>
+        <button type="button" class="btn btn-danger" onclick="finishExamNow(false)">Ya, Selesai Ujian</button>
+      </div>
+    </div>
+  </div>
+<!-- OVERLAY PENGUNCI LAYAR UJIAN (ANTI-CHEAT / FULLSCREEN LOCK) -->
+  <div id="examLockOverlay" class="lock-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h3 id="lockTitle">Mode Layar Penuh Terkunci</h3>
+      <p id="lockMessage">
+        Selama ujian berlangsung, tampilan browser wajib berada dalam mode layar penuh dan tidak diperbolehkan berpindah tab atau aplikasi lain.
+      </p>
+      <div id="lockViolationBadge" class="lock-badge">Pelanggaran: 0 / 3</div>
+      <button type="button" id="btnReenterLock" class="btn btn-bkn btn-block btn-lg" onclick="EXAM_LOCK.resumeFullscreen()">
+        Kembali ke Layar Penuh &amp; Lanjutkan Ujian
+      </button>
+      <button type="button" class="btn btn-danger btn-block btn-sm" style="margin-top:8px;" onclick="EXAM_LOCK.finishFromLock()">
+        Akhiri &amp; Kumpulkan Ujian Sekarang
+      </button>
+    </div>
+  </div>
+  <script src="/js/app.js"></script>
+  <script type="module" src="/src/server.js"></script>
+</body>
+</html>

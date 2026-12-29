@@ -1,0 +1,18 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Gambar soal: bisa ditampilkan siapa pun, tetapi daftar filenya tidak bisa dibaca.
+    // Penulisan hanya lewat skrip impor (Admin SDK).
+    match /soal/{file} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    // Bukti bayar: diunggah pemilik akun, hanya bisa dibuka Admin.
+    match /bukti/{uid}/{file} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}
